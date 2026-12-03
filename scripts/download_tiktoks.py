@@ -67,8 +67,9 @@ def _count_pending(videos: list, output_dir: Path, failures: dict, retry_failed:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Download TikTok liked videos via yt-dlp")
-    parser.add_argument("--output-dir", default="/mnt/d/tiktoks",
-                        help="Directory to save videos (default: /mnt/d/tiktoks)")
+    parser.add_argument("--output-dir",
+                        default=os.getenv("TIKTOK_VIDEO_DIR", os.path.expanduser("~/tiktoks")),
+                        help="Directory to save videos (default: $TIKTOK_VIDEO_DIR or ~/tiktoks)")
     parser.add_argument("--json-path",
                         default=os.getenv("TIKTOK_JSON_PATH", "./user_data_tiktok.json"),
                         help="Path to user_data_tiktok.json (default: $TIKTOK_JSON_PATH or ./user_data_tiktok.json)")

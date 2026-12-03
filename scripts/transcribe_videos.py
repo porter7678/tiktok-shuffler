@@ -66,8 +66,9 @@ def _detect_device() -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Transcribe TikTok videos with faster-whisper")
-    parser.add_argument("--output-dir", default="/mnt/d/tiktoks",
-                        help="Directory containing downloaded videos (default: /mnt/d/tiktoks)")
+    parser.add_argument("--output-dir",
+                        default=os.getenv("TIKTOK_VIDEO_DIR", os.path.expanduser("~/tiktoks")),
+                        help="Directory containing downloaded videos (default: $TIKTOK_VIDEO_DIR or ~/tiktoks)")
     parser.add_argument("--model", default="medium",
                         choices=["tiny", "base", "small", "medium", "large-v2", "large-v3"],
                         help="Whisper model size (default: medium)")

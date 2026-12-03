@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 NVM_SH := $(HOME)/.nvm/nvm.sh
-TIKTOK_VIDEO_DIR ?= /mnt/d/tiktoks
+TIKTOK_VIDEO_DIR ?= $(HOME)/tiktoks
 
 .PHONY: dev stop install build prod download help
 
@@ -10,7 +10,7 @@ help:
 	@echo "make install    Install all dependencies"
 	@echo "make build      Build frontend for production"
 	@echo "make prod       Build and serve in production mode"
-	@echo "make download   Download all liked TikToks to /mnt/d/tiktoks (resumable, pass ARGS= for flags)"
+	@echo "make download   Download all liked TikToks to $$TIKTOK_VIDEO_DIR (~/tiktoks) (resumable, pass ARGS= for flags)"
 
 dev:
 	@source $(NVM_SH); \
@@ -35,4 +35,4 @@ prod: build
 	TIKTOK_VIDEO_DIR=$(TIKTOK_VIDEO_DIR) uv run uvicorn backend.main:app --port 8000
 
 download:
-	uv run python scripts/download_tiktoks.py $(ARGS)
+	uv run python scripts/download_tiktoks.py --output-dir $(TIKTOK_VIDEO_DIR) $(ARGS)

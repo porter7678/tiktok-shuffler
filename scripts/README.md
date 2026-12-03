@@ -1,6 +1,6 @@
 # TikTok Downloader
 
-Downloads every liked video from your TikTok export to a local directory (`/mnt/d/tiktoks` by default).
+Downloads every liked video from your TikTok export to a local directory (`$TIKTOK_VIDEO_DIR`, or `~/tiktoks` by default).
 
 ## Prerequisites
 
@@ -14,7 +14,7 @@ Downloads every liked video from your TikTok export to a local directory (`/mnt/
 Create the output directory if it doesn't exist yet:
 
 ```bash
-mkdir -p /mnt/d/tiktoks
+mkdir -p ~/tiktoks
 ```
 
 Run a smoke test on the first 10 videos:
@@ -34,7 +34,7 @@ You can stop with `Ctrl-C` at any time and resume later — already-downloaded v
 ## Output layout
 
 ```
-/mnt/d/tiktoks/
+~/tiktoks/
 ├── 7631024397754600735.mp4         # video file
 ├── 7631024397754600735.info.json   # yt-dlp metadata (uploader, description, duration, …)
 ├── 7631024397754600735.jpg         # thumbnail
@@ -83,7 +83,7 @@ uv run python scripts/download_tiktoks.py --browser edge --retry-failed
 
 | Flag | Default | Description |
 |---|---|---|
-| `--output-dir` | `/mnt/d/tiktoks` | Where to save files |
+| `--output-dir` | `$TIKTOK_VIDEO_DIR` or `~/tiktoks` | Where to save files |
 | `--json-path` | `./user_data_tiktok.json` | Path to your TikTok data export |
 | `--limit N` | *(none)* | Stop after N videos (for testing) |
 | `--retry-failed` | off | Re-attempt videos in the failure manifest |
@@ -91,7 +91,3 @@ uv run python scripts/download_tiktoks.py --browser edge --retry-failed
 | `--cookies FILE` | *(none)* | Path to a Netscape-format cookies file |
 
 The `--json-path` default also respects the `TIKTOK_JSON_PATH` environment variable.
-
-## WSL path note
-
-`/mnt/d/tiktoks` in WSL maps to `D:\tiktoks` in Windows Explorer. Both paths point to the same files.

@@ -1,10 +1,8 @@
 # TikTok Liked Videos Browser — Spec
 
-> **Migration status:** The downloader (`scripts/download_tiktoks.py`) is implemented and this SPEC describes the **target** offline-first architecture. The backend and frontend still use the TikTok embed flow; cutover to local file playback is the next milestone.
-
 ## Overview
 
-A local web app for browsing and shuffling your TikTok liked videos. The data source is a TikTok export JSON file (`user_data_tiktok.json`) — used only to get the list of video IDs to download. Videos are downloaded offline using yt-dlp to a local directory (default: `/mnt/d/tiktoks`). During browsing, playback uses a plain `<video>` element served by FastAPI — no embed player, no TikTok network calls required.
+A local web app for browsing and shuffling your TikTok liked videos. The data source is a TikTok export JSON file (`user_data_tiktok.json`) — used only to get the list of video IDs to download. Videos are downloaded offline using yt-dlp to a local directory (default: `~/tiktoks`). During browsing, playback uses a plain `<video>` element served by FastAPI — no embed player, no TikTok network calls required.
 
 **Primary feature: shuffle.** The grid/timeline view is secondary.
 
@@ -18,7 +16,7 @@ A local web app for browsing and shuffling your TikTok liked videos. The data so
 | Frontend | React (Vite), plain CSS (no UI library) |
 | Data | Local JSON file — no database |
 | Downloader | yt-dlp (Python library), `scripts/download_tiktoks.py` |
-| Local video storage | `/mnt/d/tiktoks/` (configurable via `TIKTOK_VIDEO_DIR`) |
+| Local video storage | `~/tiktoks/` (configurable via `TIKTOK_VIDEO_DIR`) |
 | Video playback | Local `<video>` tag; files served by FastAPI `StaticFiles` |
 | Thumbnails | `<id>.jpg` written by yt-dlp alongside the video — no oEmbed calls |
 
@@ -51,7 +49,7 @@ tiktok-shuffler/
 └── README.md
 
 # Outside the repo (not committed):
-# /mnt/d/tiktoks/           Downloaded videos, thumbnails, and metadata
+# ~/tiktoks/                Downloaded videos, thumbnails, and metadata
 ```
 
 ---
@@ -154,7 +152,7 @@ Serves files directly from `TIKTOK_VIDEO_DIR`. FastAPI's `StaticFiles` is mounte
 | Env var | Default | Description |
 |---|---|---|
 | `TIKTOK_JSON_PATH` | `./user_data_tiktok.json` | Path to TikTok data export |
-| `TIKTOK_VIDEO_DIR` | `/mnt/d/tiktoks` | Directory containing downloaded videos |
+| `TIKTOK_VIDEO_DIR` | `~/tiktoks` | Directory containing downloaded videos |
 
 ### Running
 ```bash

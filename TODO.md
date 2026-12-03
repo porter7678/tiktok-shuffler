@@ -115,4 +115,4 @@ Replace the TikTok embed iframe with a native `<video>` element.
 - [X] Add ability to go backwards/forwards in the shuffle history. Maybe we store this locally, and that way I don't see a repeat until I've gone through all the videos? At which point we would reshuffle. This should be different than backwards/forwards chronologically. I might need a different pair of buttons for this. And maybe I also want a "true shuffle" button that ignores the shuffle history. Should videos I watched using the chronological history be added to the shuffle history? Probably.
 - [x] I want a button near the artists name where I can see all their videos that I've liked.
 - [x] Add a search feature based on video descriptions and artist
-- [ ] How hard would it be to get captions for each of these? If so, I could add a search feature.
+- [X] How hard would it be to get captions for each of these? If so, I could add a search feature.
